@@ -1,0 +1,48 @@
+# Scaled-Models - Abaqus 2024 model
+
+Ready-to-run Abaqus/CAE 2024 model of the scaled structure in this repository,
+built from the AutoCAD drawings in the repo root.
+
+## Quick start
+
+```bash
+# 1. build + solve  (thermal + self-weight + seismic + modal)
+abaqus cae noGUI=scaled_model.py
+
+# 2. render contour figures (GUI mode)
+abaqus cae render_results.py
+```
+
+Outputs: `ScaledThermal.odb`, `ScaledStructural.odb`, and
+`thermal_temperature.png`, `structural_stress.png`, `modal_mode1.png`.
+
+## What is modelled
+
+| item | value |
+|------|-------|
+| plan | 1030 x 877.5 mm |
+| wall thickness | 57.5 mm |
+| side walls | 745.1 mm high, opening 762.5 x 687.5 mm |
+| front/back | 802.5 mm high (745.1 + 57.4 parapet), opening 915 x 745.1 mm |
+| base slab | 1030 x 877.5 x 150 mm |
+
+## Analyses
+
+1. **Heat transfer** - steady state, inner surfaces 200 K, outer 20 K.
+2. **Static** - self-weight (gravity) + equivalent-static seismic
+   (0.30 g lateral body force).
+3. **Modal** - 10 natural frequencies / mode shapes.
+
+## Before the defence
+
+Edit the `MAT` block at the top of `scaled_model.py` with your real material
+(E, nu, density, conductivity, specific heat, CTE) and set `SLAB_T` to the real
+slab thickness.  `geometry_from_drawings.md` lists the assumptions.
+
+## Files
+
+* `scaled_model.py` - build + solve (parameterised)
+* `render_results.py` - export contour PNGs
+* `scaled_model_guide.md` - click-by-click Abaqus/CAE 2024 guide
+* `geometry_from_drawings.md` - every dimension and how it was read
+* `scaled_model_seismic_rs.inp` - optional response-spectrum input template

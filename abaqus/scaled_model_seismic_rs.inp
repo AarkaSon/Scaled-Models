@@ -1,0 +1,48 @@
+*Heading
+** Scaled-Models : response-spectrum seismic template (Abaqus 2024)
+** -----------------------------------------------------------------
+** This file shows the ANALYSIS DEFINITION only.  The geometry/mesh block
+** (**Nodes, **Elements, **Sets, **Section) is exported from Abaqus/CAE:
+**     File > Export > Model > Input File   (after building the Structure part)
+** and pasted in place of the MESH BLOCK below.
+**
+** Procedure:  modal (frequency)  ->  response spectrum
+** Units: m, N, Pa, kg, s, K
+** -----------------------------------------------------------------
+**
+**MESH BLOCK
+**  <paste *NODE, *ELEMENT, *NSET, *ELSET, *SOLID SECTION, *MATERIAL here>
+**
+** -------------------------------------------------------------------------
+*Material, name=ScaledModelMat
+*Elastic
+30.0e9, 0.20
+*Density
+2400.0
+**
+** Response-spectrum curve (acceleration response spectrum).
+** TYPE=ACCELERATION, NAME=RSA,  period(s) / value(m/s^2)
+*Spectrum, type=Acceleration, name=RSA
+0.00,  0.00
+0.10,  2.943
+0.20,  5.886
+0.50,  4.905
+1.00,  2.943
+2.00,  1.472
+**
+*Step, name=Modal, nlgeom=NO
+*Frequency, eigensolver=Lanczos, sim=NO
+10, , , , , ,
+*End Step
+**
+*Step, name=Seismic, nlgeom=NO
+*Response Spectrum, comp=SRSS, sum=SRSS
+**  dirX, dirY, dirZ, scale, spectrum
+0.0, 0.0, 1.0, 1.0, RSA
+*End Step
+**
+** Base excitation (alternative to *Response Spectrum, for a time history):
+** *Step, name=SeismicTH
+** *Modal dynamics
+** *Base motion, dof=1, amplitude=Quake, scale=1.0
+** *Amplitude, name=Quake, time=Time, definition=Tabular, ...

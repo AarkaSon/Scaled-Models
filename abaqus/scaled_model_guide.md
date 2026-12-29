@@ -136,9 +136,9 @@ Cartesian datum coordinate system.
    response **Steady state**.
 2. **Load module > Create Boundary Condition** (in the Initial step):
    * `Hot`, category **Thermal**, type **Temperature**, select the inner faces
-     (the faces bounding the inner void), magnitude `200`.
+     (the faces bounding the inner void), magnitude `50`.
    * `Cold`, type **Temperature**, select all remaining (outer) faces,
-     magnitude `20`.
+     magnitude `0`.
 3. **Mesh module**: seed the part at `0.025` m; `Mesh > Controls` = **Tet**;
    `Mesh > Element Type` = **DC3D10** (Standard); `Mesh > Mesh Part`.
 4. **Job module > Create Job** `ScaledThermal`, model `Model-1`, **Submit**,
@@ -153,7 +153,12 @@ Make a second model (`Model > Copy Model`, or change the element type in place).
    **Gravity**, component 3 = `-9.81`.
 3. **Step > Create Step**: `Seismic`, **Static, General** (after `Gravity`).
 4. **Load > Create Load** in `Seismic`: type **Body Force**, component 1 =
-   `-rho * a_x` = `-1950 * (0.30*9.81)` = `-5738.85` (N/m3).
+   `-rho * a_design`.  Per IS 1893 (Part 1):2016, Jatani/Khurda (adjoining
+   Bhubaneswar) is **Zone III, Z = 0.16**, and
+   `a_design = (Z/2)·(I/R)·(Sa/g)·g = (0.16/2)·(1.0/1.0)·2.5·9.81 = 1.962 m/s²`
+   (0.20 g), so component 1 = `-1950 * 1.962` = `-3825.9` (N/m3).
+   (I = 1.0 ordinary importance; R = 1.0 elastic model — set R = 3/5 if you
+   credit OMRF/SMRF ductility; Sa/g = 2.5 is the short-period plateau.)
 5. **Step > Create Step**: `Modal`, procedure **Linear Perturbation >
    Frequency**, eigensolver **Lanczos**, number of eigenvalues `10`.
 6. **Load > Create Boundary Condition** in `Initial`: **Displacement/Rotation**

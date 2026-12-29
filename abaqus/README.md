@@ -28,9 +28,12 @@ Outputs: `ScaledThermal.odb`, `ScaledStructural.odb`, and
 
 ## Analyses
 
-1. **Heat transfer** - steady state, inner surfaces 200 K, outer 20 K.
-2. **Static** - self-weight (gravity) + equivalent-static seismic
-   (0.30 g lateral body force).
+1. **Heat transfer** - steady state, inner surfaces 50 °C, outer 0 °C
+   (the specified 0–50 °C range).
+2. **Static** - self-weight (gravity) + equivalent-static seismic per
+   IS 1893 (Part 1):2016 Zone III (Z = 0.16 for Jatani/Khurda–Bhubaneswar):
+   design acceleration (Z/2)·(I/R)·(Sa/g)·g = 0.20 g with I = R = 1.0,
+   Sa/g = 2.5 (all editable in `scaled_model.py`).
 3. **Modal** - 10 natural frequencies / mode shapes.
 
 ## Before the defence

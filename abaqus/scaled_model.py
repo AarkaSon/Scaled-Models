@@ -76,10 +76,23 @@ MAT = {
 # ----------------------------------------------------------------------------
 # 2. ANALYSIS PARAMETERS
 # ----------------------------------------------------------------------------
-T_HOT = 200.0       # inner (fire side) temperature      [K]
-T_COLD = 20.0       # outer (ambient side) temperature   [K]
+T_HOT = 50.0        # inner (hot side) temperature       [deg C]
+T_COLD = 0.0        # outer (cold side) temperature      [deg C]
 GRAVITY = 9.81      # gravity magnitude                  [m/s^2]
-SEISMIC_AX = 0.30 * 9.81   # peak ground acceleration (X)  [m/s^2]  (0.30 g)
+# --- Seismic design acceleration per IS 1893 (Part 1):2016 ------------------
+# Jatani / Khurda (adjoining Bhubaneswar, Mahanadi-valley belt) is in
+# Seismic Zone III, zone factor Z = 0.16 (Annex E; most of interior Odisha
+# is Zone II, Z = 0.10).  Design acceleration (Cl. 7.5.3):
+#     a_design = (Z/2) * (I/R) * (Sa/g) * g
+# with I = 1.0 (ordinary importance), R = 1.0 (elastic scaled model; use
+# R = 3 for OMRF / 5 for SMRF if you credit ductility), and Sa/g = 2.5
+# (5%-damped plateau for this stiff, short-period model, Fig. 2).
+# Default: (0.16/2) * 1.0 * 2.5 = 0.20 g = 1.962 m/s^2.
+ZONE_Z = 0.16
+SEISMIC_I = 1.0
+SEISMIC_R = 1.0
+SA_G = 2.5
+SEISMIC_AX = (ZONE_Z / 2.0) * (SEISMIC_I / SEISMIC_R) * SA_G * GRAVITY
 N_MODES = 10        # number of modal frequencies
 SEED = 0.025        # global seed size                   [m]
 

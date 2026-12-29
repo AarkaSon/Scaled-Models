@@ -24,7 +24,7 @@ Outputs: `ScaledThermal.odb`, `ScaledStructural.odb`, and
 | wall thickness | 57.5 mm |
 | side walls | 745.1 mm high, opening 762.5 x 687.5 mm |
 | front/back | 802.5 mm high (745.1 + 57.4 parapet), opening 915 x 745.1 mm |
-| base slab | 1030 x 877.5 x 150 mm |
+| base slab | 1030 x 877.5 x 57.5 mm |
 
 ## Analyses
 
@@ -35,9 +35,10 @@ Outputs: `ScaledThermal.odb`, `ScaledStructural.odb`, and
 
 ## Before the defence
 
-Edit the `MAT` block at the top of `scaled_model.py` with your real material
-(E, nu, density, conductivity, specific heat, CTE) and set `SLAB_T` to the real
-slab thickness.  `geometry_from_drawings.md` lists the assumptions.
+E = 28 GPa, nu = 0.22, oven-dry density = 1950 kg/m³ and slab thickness =
+57.5 mm are already set in `scaled_model.py`.  Still confirm the thermal
+properties (conductivity, specific heat, CTE) in the `MAT` block.
+`geometry_from_drawings.md` lists the remaining assumptions.
 
 ## Files
 

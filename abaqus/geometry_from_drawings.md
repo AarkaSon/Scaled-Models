@@ -62,8 +62,9 @@ That is exactly the solid built by `scaled_model.py`.
 
 These are the only places where the drawings are ambiguous:
 
-1. **Base slab thickness** is not dimensioned in the top view.  The model uses
-   **150 mm**; change `SLAB_T` in `scaled_model.py` if you know the real value.
+1. **Base slab thickness** is not dimensioned in the top view; the user has
+   specified **57.5 mm** (equal to the wall thickness), and the model uses
+   that value (`SLAB_T` in `scaled_model.py`).
 2. **Base slab plan** is taken as the wall footprint (1030 x 877.5).  The
    "Base Slab" drawing shows a stepped outline; if the real slab is larger or
    stepped, edit the `slab` box in `BOXES`.

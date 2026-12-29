@@ -21,7 +21,7 @@ is parameterised and re-runnable.
 | Inner void | 915 x 762.5 mm |
 | Side walls | 745.1 mm high, opening 762.5 x 687.5 mm |
 | Front/back walls | 802.5 mm high (745.1 + 57.4 parapet), opening 915 x 745.1 mm |
-| Base slab | 1030 x 877.5 x 150 mm |
+| Base slab | 1030 x 877.5 x 57.5 mm |
 | Door | 430 mm, centred |
 
 See `geometry_from_drawings.md` for how each number was read off the drawings.
@@ -53,9 +53,10 @@ Then render (GUI):
 abaqus cae render_results.py
 ```
 
-> **Before the defence**, edit the `MAT` block and `SLAB_T` in
-> `scaled_model.py` to your real material and slab thickness (the drawings do
-> not dimension the slab thickness).
+> **Material**: E = 28 GPa, ν = 0.22 and oven-dry density = 1950 kg/m³ are
+> already set in the script (as you specified), and the slab thickness is set
+> to 57.5 mm.  Before the defence, still confirm the thermal properties
+> (conductivity, specific heat, expansion coefficient) in the `MAT` block.
 
 ---
 
@@ -78,7 +79,7 @@ from 9 boxes and merge them.
 2. **Sketch**: `Sketch > Create Sketch`.  You are on the XY plane.
 3. Draw the slab rectangle: `Sketch > Rectangle`, corners
    `(-0.515, -0.43875)` and `(0.515, 0.43875)`.  Done.
-4. `Add > Extrusion`: depth `0.150`.  OK.
+4. `Add > Extrusion`: depth `0.0575`.  OK.
 5. Repeat for the remaining 8 boxes.  For a box whose base is at `z = z0`,
    create a **datum plane** first:
    `Part > Create Datum Plane > Principal Plane > XY`, offset `z0`;
@@ -87,14 +88,14 @@ from 9 boxes and merge them.
 
    | box | x0 | x1 | y0 | y1 | z0 | z1 |
    |-----|----|----|----|----|----|----|
-   | lcol_f | -0.515 | -0.4575 | 0.38125 | 0.43875 | 0.150 | 0.8951 |
-   | lcol_b | -0.515 | -0.4575 | -0.43875 | -0.38125 | 0.150 | 0.8951 |
-   | llint | -0.515 | -0.4575 | -0.38125 | 0.38125 | 0.8375 | 0.8951 |
-   | rcol_f | 0.4575 | 0.515 | 0.38125 | 0.43875 | 0.150 | 0.8951 |
-   | rcol_b | 0.4575 | 0.515 | -0.43875 | -0.38125 | 0.150 | 0.8951 |
-   | rlint | 0.4575 | 0.515 | -0.38125 | 0.38125 | 0.8375 | 0.8951 |
-   | para_f | -0.515 | 0.515 | 0.38125 | 0.43875 | 0.8951 | 0.9525 |
-   | para_b | -0.515 | 0.515 | -0.43875 | -0.38125 | 0.8951 | 0.9525 |
+   | lcol_f | -0.515 | -0.4575 | 0.38125 | 0.43875 | 0.0575 | 0.8026 |
+   | lcol_b | -0.515 | -0.4575 | -0.43875 | -0.38125 | 0.0575 | 0.8026 |
+   | llint | -0.515 | -0.4575 | -0.38125 | 0.38125 | 0.7450 | 0.8026 |
+   | rcol_f | 0.4575 | 0.515 | 0.38125 | 0.43875 | 0.0575 | 0.8026 |
+   | rcol_b | 0.4575 | 0.515 | -0.43875 | -0.38125 | 0.0575 | 0.8026 |
+   | rlint | 0.4575 | 0.515 | -0.38125 | 0.38125 | 0.7450 | 0.8026 |
+   | para_f | -0.515 | 0.515 | 0.38125 | 0.43875 | 0.8026 | 0.8600 |
+   | para_b | -0.515 | 0.515 | -0.43875 | -0.38125 | 0.8026 | 0.8600 |
 
 6. **Merge into one part**: `Assembly > Create Instance` for all 9 parts
    (Dependent).  Then merge the 9 instances into a single part named
@@ -104,15 +105,15 @@ from 9 boxes and merge them.
    temporary instances/parts.  You now have a single solid.
 
    *(If you prefer one feature: extrude the outer rectangle 1030 x 877.5 to
-   0.9525 m, then `Shape > Cut > Extrude` the inner void, the top middle and
+   0.8600 m, then `Shape > Cut > Extrude` the inner void, the top middle and
    the two side openings.  The 9-box merge is simpler and less error-prone.)*
 
 ### B.3 Material
 
 **Property module > Create Material** `ScaledModelMat`:
 
-* **General > Density** = 2400 kg/m3
-* **Mechanical > Elasticity > Elastic**: E = 30e9 Pa, nu = 0.20
+* **General > Density** = 1950 kg/m3 (oven-dry)
+* **Mechanical > Elasticity > Elastic**: E = 28e9 Pa, nu = 0.22
 * **Mechanical > Expansion**: isotropic, CTE = 1e-5 1/K, reference = 20
 * **Thermal > Conductivity** = 1.5 W/(m.K)
 * **Thermal > Specific Heat** = 900 J/(kg.K)
@@ -151,7 +152,7 @@ Make a second model (`Model > Copy Model`, or change the element type in place).
    **Gravity**, component 3 = `-9.81`.
 3. **Step > Create Step**: `Seismic`, **Static, General** (after `Gravity`).
 4. **Load > Create Load** in `Seismic`: type **Body Force**, component 1 =
-   `-rho * a_x` = `-2400 * (0.30*9.81)` = `-7063.2` (N/m3).
+   `-rho * a_x` = `-1950 * (0.30*9.81)` = `-5738.85` (N/m3).
 5. **Step > Create Step**: `Modal`, procedure **Linear Perturbation >
    Frequency**, eigensolver **Lanczos**, number of eigenvalues `10`.
 6. **Load > Create Boundary Condition** in `Initial`: **Displacement/Rotation**

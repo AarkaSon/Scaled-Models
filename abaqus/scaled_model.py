@@ -57,15 +57,17 @@ from odbAccess import openOdb
 # ----------------------------------------------------------------------------
 # 1. MATERIAL  --  <<< EDIT THIS BLOCK FOR YOUR OWN MATERIAL >>>
 # ----------------------------------------------------------------------------
-# Defaults below are for a plain/reinforced-concrete-like scaled model.
+# E, NU and oven-dry density below are the (approximate) values specified by
+# the user for their model material.  K, CP and CTE are still concrete-like
+# defaults -- replace them when your thermal properties are measured.
 # The user selected "Other / I'll specify" -- replace E, NU, RHO, K, CP, CTE
 # with the measured properties of your actual model material.
 
 MAT = {
     "name": "ScaledModelMat",
-    "E": 30.0e9,          # Young's modulus            [Pa]
-    "NU": 0.20,           # Poisson's ratio            [-]
-    "RHO": 2400.0,        # mass density               [kg/m^3]
+    "E": 28.0e9,          # Young's modulus            [Pa]
+    "NU": 0.22,           # Poisson's ratio            [-]
+    "RHO": 1950.0,        # oven-dry density           [kg/m^3]
     "K": 1.5,             # thermal conductivity       [W/(m.K)]
     "CP": 900.0,          # specific heat              [J/(kg.K)]
     "CTE": 10.0e-6,       # thermal expansion coeff.   [1/K]
@@ -92,7 +94,7 @@ SEED = 0.025        # global seed size                   [m]
 LX = 1.030
 LY = 0.8775
 T = 0.0575
-SLAB_T = 0.150
+SLAB_T = 0.0575   # base slab thickness [m] (user-specified; = wall thickness)
 H_SIDE = 0.7451
 H_PARA = 0.0574
 H_OPEN_SIDE = 0.6875
@@ -101,10 +103,10 @@ X_OUT = LX / 2.0                 # 0.515
 Y_OUT = LY / 2.0                 # 0.43875
 X_IN = X_OUT - T                 # 0.4575
 Y_IN = Y_OUT - T                 # 0.38125
-Z0 = SLAB_T                      # 0.150  (top of slab / base of walls)
-Z_SIDE = Z0 + H_SIDE             # 0.8951 (top of side walls)
-Z_PARA = Z_SIDE + H_PARA         # 0.9525 (top of parapet)
-Z_OPEN = Z0 + H_OPEN_SIDE        # 0.8375 (top of side openings)
+Z0 = SLAB_T                      # 0.0575 (top of slab / base of walls)
+Z_SIDE = Z0 + H_SIDE             # 0.8026 (top of side walls)
+Z_PARA = Z_SIDE + H_PARA         # 0.8600 (top of parapet)
+Z_OPEN = Z0 + H_OPEN_SIDE        # 0.7450 (top of side openings)
 
 # The solid is decomposed into 9 axis-aligned boxes (slab + 2 side walls of
 # 3 boxes each + 2 parapets).  Boxes share full faces, so a boolean merge

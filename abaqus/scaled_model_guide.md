@@ -53,10 +53,11 @@ Then render (GUI):
 abaqus cae render_results.py
 ```
 
-> **Material**: E = 28 GPa, ν = 0.22 and oven-dry density = 1950 kg/m³ are
-> already set in the script (as you specified), and the slab thickness is set
-> to 57.5 mm.  Before the defence, still confirm the thermal properties
-> (conductivity, specific heat, expansion coefficient) in the `MAT` block.
+> **Material**: all properties are already set in the script as you
+> specified — E = 28 GPa, ν = 0.22, oven-dry density = 1950 kg/m³,
+> conductivity = 0.7 W/(m·K), volumetric specific heat = 1.62 MJ/(m³·K)
+> (entered as 830.8 J/(kg·K)), CTE = 8×10⁻⁶/K — and the slab thickness is
+> set to 57.5 mm.
 
 ---
 
@@ -114,9 +115,9 @@ from 9 boxes and merge them.
 
 * **General > Density** = 1950 kg/m3 (oven-dry)
 * **Mechanical > Elasticity > Elastic**: E = 28e9 Pa, nu = 0.22
-* **Mechanical > Expansion**: isotropic, CTE = 1e-5 1/K, reference = 20
-* **Thermal > Conductivity** = 1.5 W/(m.K)
-* **Thermal > Specific Heat** = 900 J/(kg.K)
+* **Mechanical > Expansion**: isotropic, CTE = 8e-6 1/K, reference = 20
+* **Thermal > Conductivity** = 0.7 W/(m.K)
+* **Thermal > Specific Heat** = 830.8 J/(kg.K)  (from volumetric 1.62 MJ/(m3.K) / density 1950)
 
 > Replace with your real material.  For a **thermal-only** material you only
 > need Conductivity + Specific Heat.

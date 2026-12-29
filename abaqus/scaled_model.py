@@ -55,22 +55,21 @@ import regionToolset
 from odbAccess import openOdb
 
 # ----------------------------------------------------------------------------
-# 1. MATERIAL  --  <<< EDIT THIS BLOCK FOR YOUR OWN MATERIAL >>>
+# 1. MATERIAL  (all values specified by the user for their model material)
 # ----------------------------------------------------------------------------
-# E, NU and oven-dry density below are the (approximate) values specified by
-# the user for their model material.  K, CP and CTE are still concrete-like
-# defaults -- replace them when your thermal properties are measured.
-# The user selected "Other / I'll specify" -- replace E, NU, RHO, K, CP, CTE
-# with the measured properties of your actual model material.
+# Specific heat: the user's value is volumetric, 1.62 MJ/(m^3.K).  Abaqus
+# needs the mass specific heat [J/(kg.K)] = volumetric value / density
+# = 1.62e6 / 1950 = 830.8 J/(kg.K), written below as an expression so it
+# stays consistent if the density is changed.
 
 MAT = {
     "name": "ScaledModelMat",
     "E": 28.0e9,          # Young's modulus            [Pa]
     "NU": 0.22,           # Poisson's ratio            [-]
     "RHO": 1950.0,        # oven-dry density           [kg/m^3]
-    "K": 1.5,             # thermal conductivity       [W/(m.K)]
-    "CP": 900.0,          # specific heat              [J/(kg.K)]
-    "CTE": 10.0e-6,       # thermal expansion coeff.   [1/K]
+    "K": 0.7,             # thermal conductivity       [W/(m.K)]
+    "CP": 1.62e6 / 1950.0,  # specific heat [J/(kg.K)] = 830.8 (from 1.62 MJ/(m^3.K) / RHO)
+    "CTE": 8.0e-6,        # thermal expansion coeff.   [1/K]
     "T_REF": 20.0,        # stress-free reference temp [K]
 }
 

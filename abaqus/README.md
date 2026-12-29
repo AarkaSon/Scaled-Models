@@ -35,10 +35,11 @@ Outputs: `ScaledThermal.odb`, `ScaledStructural.odb`, and
 
 ## Before the defence
 
-E = 28 GPa, nu = 0.22, oven-dry density = 1950 kg/m³ and slab thickness =
-57.5 mm are already set in `scaled_model.py`.  Still confirm the thermal
-properties (conductivity, specific heat, CTE) in the `MAT` block.
-`geometry_from_drawings.md` lists the remaining assumptions.
+All material properties are already set in `scaled_model.py` as specified:
+E = 28 GPa, nu = 0.22, oven-dry density = 1950 kg/m³, conductivity =
+0.7 W/(m·K), volumetric specific heat = 1.62 MJ/(m³·K) (entered as
+830.8 J/(kg·K)), CTE = 8×10⁻⁶/K, and slab thickness = 57.5 mm.
+`geometry_from_drawings.md` lists the remaining geometry assumptions.
 
 ## Files
 
